@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biohacking.Doctor — Medical Longevity Programs in Bali</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a08;
+    --cream: #f5f0e8;
+    --sage: #8a9e82;
+    --sage-light: #c4d4be;
+    --sage-dark: #3d5238;
+    --stone: #c8bfaf;
+    --stone-light: #ede8e0;
+    --gold: #b8975a;
+    --gold-light: #d4b07a;
+    --white: #fdfcf9;
+    --muted: #6b6459;
+    --border: rgba(139,130,118,0.2);
+    --border-strong: rgba(139,130,118,0.4);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ink);
+    color: var(--cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    background: rgba(10,10,8,0.85);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--stone);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--sage-light); }
+
+  nav a.cta-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--sage-light);
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  nav a.cta-btn:hover { background: var(--sage); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(138,158,130,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 80% at 20% 80%, rgba(61,82,56,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-left { padding-right: 4rem; }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--sage);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--sage-light);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--stone);
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--sage-light);
+    padding: 0.85rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--sage); transform: translateY(-1px); }
+
+  .btn-ghost {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--stone);
+    background: transparent;
+    padding: 0.85rem 0;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-strong);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--cream); border-color: var(--stone); }
+
+  .hero-credentials {
+    display: flex; gap: 1.5rem; margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+  .cred {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .cred-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--sage);
+    flex-shrink: 0;
+  }
+
+  /* Hero right — visual */
+  .hero-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .hero-panel {
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.02);
+  }
+
+  .hero-panel-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .panel-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .panel-status {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--sage);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .status-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--sage);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .program-list { padding: 0.5rem 0; }
+  .program-item {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    transition: background 0.15s;
+  }
+  .program-item:last-child { border-bottom: none; }
+  .program-item:hover { background: rgba(255,255,255,0.03); }
+  .program-name {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--cream);
+  }
+  .program-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+  }
+  .tag-flagship {
+    background: rgba(138,158,130,0.15);
+    color: var(--sage-light);
+    border: 1px solid rgba(138,158,130,0.25);
+  }
+  .tag-coming {
+    background: rgba(184,151,90,0.1);
+    color: var(--gold-light);
+    border: 1px solid rgba(184,151,90,0.2);
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 3rem;
+  }
+
+  /* SECTION */
+  section {
+    padding: 6rem 3rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 16px; height: 1px;
+    background: var(--muted);
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+  h2 em { font-style: italic; color: var(--sage-light); }
+
+  .section-intro {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--stone);
+    max-width: 520px;
+    line-height: 1.75;
+  }
+
+  /* FOR WHOM */
+  .for-whom { background: rgba(255,255,255,0.015); }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+
+  .for-list { list-style: none; }
+  .for-list li {
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--cream);
+    display: flex; align-items: flex-start; gap: 1rem;
+    line-height: 1.5;
+  }
+  .for-list li:first-child { border-top: 1px solid var(--border); }
+  .for-list .li-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    padding-top: 0.15rem;
+    flex-shrink: 0;
+    width: 20px;
+  }
+
+  .not-for {
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: rgba(255,255,255,0.015);
+  }
+  .not-for-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .not-for p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--stone);
+    line-height: 1.65;
+  }
+
+  /* HOW IT WORKS */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .step {
+    padding: 2rem 1.75rem;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .step:last-child { border-right: none; }
+
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+  }
+
+  .step-body {
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: var(--stone);
+    line-height: 1.65;
+  }
+
+  /* FLAGSHIP */
+  .flagship-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+
+  .flagship-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .flagship-header {
+    padding: 1.75rem 2rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(138,158,130,0.06);
+  }
+
+  .flagship-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 0.35rem;
+  }
+
+  .flagship-desc {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--stone);
+  }
+
+  .flagship-body {
+    padding: 1.5rem 2rem;
+  }
+
+  .feature-row {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.87rem;
+    font-weight: 300;
+    color: var(--cream);
+  }
+  .feature-row:last-child { border-bottom: none; }
+  .feature-check {
+    width: 14px; height: 14px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .check-svg { color: var(--sage); }
+
+  .upcoming-programs { list-style: none; }
+  .upcoming-programs li {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .upcoming-programs li:first-child { border-top: 1px solid var(--border); }
+  .up-name {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--cream);
+  }
+  .up-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* TRUST */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .trust-card {
+    padding: 2rem 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  .trust-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--sage-light);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .trust-label {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--stone);
+    line-height: 1.55;
+  }
+
+  .balidoc-note {
+    margin-top: 2rem;
+    padding: 1.5rem 2rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: rgba(255,255,255,0.015);
+    display: flex; align-items: flex-start; gap: 1.25rem;
+  }
+  .balidoc-icon {
+    width: 36px; height: 36px;
+    background: rgba(138,158,130,0.12);
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .balidoc-text { font-size: 0.87rem; font-weight: 300; color: var(--stone); line-height: 1.65; }
+  .balidoc-text strong { color: var(--cream); font-weight: 400; }
+
+  /* WAITLIST */
+  .waitlist-section {
+    background: linear-gradient(135deg, rgba(61,82,56,0.12) 0%, rgba(10,10,8,0) 60%);
+    border-top: 1px solid var(--border);
+  }
+
+  .waitlist-inner {
+    max-width: 560px;
+  }
+
+  .waitlist-form {
+    margin-top: 2.5rem;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-input, .form-select {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+    padding: 0.7rem 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .form-input::placeholder { color: var(--muted); }
+  .form-input:focus, .form-select:focus { border-color: var(--sage); }
+  .form-select option { background: #1a1a16; color: var(--cream); }
+
+  .form-select-wrap { position: relative; }
+  .form-select-wrap::after {
+    content: '↓';
+    position: absolute; right: 0.9rem; top: 50%; transform: translateY(-50%);
+    font-size: 0.75rem; color: var(--muted); pointer-events: none;
+  }
+
+  .form-submit {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--sage-light);
+    padding: 0.9rem 2rem;
+    border: none; border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--sage); transform: translateY(-1px); }
+
+  .form-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 0.25rem;
+  }
+
+  .screening-aside {
+    margin-top: 3rem;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .screening-text h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+  .screening-text p {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--stone);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .footer-logo span { color: var(--sage); }
+  .footer-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-align: right;
+  }
+  .footer-links {
+    display: flex; gap: 1.5rem;
+  }
+  .footer-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--stone); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero-sub { animation-delay: 0.3s; }
+  .hero-actions { animation-delay: 0.4s; }
+  .hero-credentials { animation-delay: 0.5s; }
+  .hero-right { animation: fadeUp 0.7s ease 0.35s both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .divider { margin: 0 1.5rem; }
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 7rem 1.5rem 3rem;
+      gap: 3rem;
+    }
+    .hero-left { padding-right: 0; }
+    .hero-right { order: -1; }
+    .hero-panel { max-width: 100%; }
+    .two-col { grid-template-columns: 1fr; gap: 2rem; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .step { border-bottom: 1px solid var(--border); }
+    .step:nth-child(2) { border-right: none; }
+    .step:nth-child(3) { border-bottom: none; }
+    .flagship-grid { grid-template-columns: 1fr; }
+    .trust-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; align-items: flex-start; }
+    .footer-note { text-align: left; }
+  }
+
+  @media (max-width: 600px) {
+    .steps { grid-template-columns: 1fr; }
+    .step { border-right: none; border-bottom: 1px solid var(--border); }
+    .step:last-child { border-bottom: none; }
+    .trust-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.4rem; }
+    h2 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">biohacking.<span>doctor</span></a>
+  <a href="#waitlist" class="cta-btn">Join Waitlist</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Pre-launch — Bali, Indonesia</div>
+    <h1>Medicine meets<br><em>longevity science.</em><br>In paradise.</h1>
+    <p class="hero-sub">
+      Doctor-led biohacking programs designed for international patients who want real physiological change — not retreat hype. Medically supervised. Evidence-based. In Bali.
+    </p>
+    <div class="hero-actions">
+      <a href="#waitlist" class="btn-primary">Join the Waitlist</a>
+      <a href="#screening" class="btn-ghost">Book a free screening call</a>
+    </div>
+    <div class="hero-credentials">
+      <div class="cred"><div class="cred-dot"></div>Licensed doctors</div>
+      <div class="cred"><div class="cred-dot"></div>Medical screening required</div>
+      <div class="cred"><div class="cred-dot"></div>International patients welcome</div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-panel">
+      <div class="hero-panel-header">
+        <span class="panel-label">Current Programs</span>
+        <span class="panel-status"><span class="status-dot"></span>Pre-launch</span>
+      </div>
+      <div class="program-list">
+        <div class="program-item">
+          <span class="program-name">Medical Weight Loss Reset</span>
+          <span class="program-tag tag-flagship">Flagship</span>
+        </div>
+        <div class="program-item">
+          <span class="program-name">Longevity & Hormonal Optimisation</span>
+          <span class="program-tag tag-coming">Coming soon</span>
+        </div>
+        <div class="program-item">
+          <span class="program-name">Hair Regrowth Protocol</span>
+          <span class="program-tag tag-coming">Coming soon</span>
+        </div>
+        <div class="program-item">
+          <span class="program-name">Mental Health Stabilisation</span>
+          <span class="program-tag tag-coming">Coming soon</span>
+        </div>
+        <div class="program-item">
+          <span class="program-name">Small-group Medical Retreats</span>
+          <span class="program-tag tag-coming">Coming soon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOR WHOM -->
+<section class="for-whom" id="about">
+  <div class="section-label">Who this is for</div>
+  <h2>Built for people who<br><em>want real answers.</em></h2>
+
+  <div class="two-col">
+    <ul class="for-list">
+      <li>
+        <span class="li-num">01</span>
+        You're struggling with weight, metabolism, or chronic low energy — and lifestyle changes alone aren't cutting it.
+      </li>
+      <li>
+        <span class="li-num">02</span>
+        You want medical solutions backed by labs and clinical protocols, not biohacking influencer guesswork.
+      </li>
+      <li>
+        <span class="li-num">03</span>
+        You're open to travelling to Bali for a focused, immersive health reset in a medically supervised environment.
+      </li>
+      <li>
+        <span class="li-num">04</span>
+        You're ready to invest in measurable, lasting physiological change — and take it seriously.
+      </li>
+    </ul>
+    <div>
+      <p class="section-intro" style="margin-bottom: 1.5rem;">Our programs attract executives, athletes, and high-performers from Europe, Australia, and North America who have tried conventional routes and need a different approach.</p>
+      <div class="not-for">
+        <p class="not-for-label">Not right for you if</p>
+        <p class="not-for">You're looking for cosmetic-only treatments, short-term fixes, or wellness tourism without clinical accountability. All programs require medical screening and commitment to the full protocol.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">The process</div>
+  <h2>How a program<br><em>actually works.</em></h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01 — Screen</div>
+      <div class="step-title">Medical Eligibility Review</div>
+      <p class="step-body">A free call with our clinical team to assess your history, goals, and whether you're a suitable candidate. No commitment required.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02 — Assess</div>
+      <div class="step-title">Labs & Baseline Workup</div>
+      <p class="step-body">Full blood panel, metabolic markers, and doctor consultation. We build your physiological baseline before prescribing anything.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03 — Protocol</div>
+      <div class="step-title">Personalised Medical Plan</div>
+      <p class="step-body">Your doctor designs a 4–8 week protocol — medication where appropriate, plus lifestyle, recovery, and monitoring components.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04 — Execute</div>
+      <div class="step-title">Supervised in Bali</div>
+      <p class="step-body">Weekly doctor check-ins, optional IV therapy and training support, real clinical oversight throughout your stay — not just a kick-off consultation.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FLAGSHIP PROGRAM -->
+<section id="programs">
+  <div class="section-label">Flagship program</div>
+  <h2>Medical Weight<br><em>Loss Reset.</em></h2>
+  <p class="section-intro">A structured 4–8 week doctor-guided metabolic reset, designed for people who want clinical rigour — not another diet plan.</p>
+
+  <div class="flagship-grid">
+    <div class="flagship-card">
+      <div class="flagship-header">
+        <div class="flagship-name">Metabolic Reset Program</div>
+        <div class="flagship-desc">4 – 8 weeks · Doctor-supervised · Bali</div>
+      </div>
+      <div class="flagship-body">
+        <div class="feature-row">
+          <span class="feature-check">
+            <svg class="check-svg" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="currentColor" stroke-opacity="0.3"/><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Medical assessment & full lab review
+        </div>
+        <div class="feature-row">
+          <span class="feature-check">
+            <svg class="check-svg" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="currentColor" stroke-opacity="0.3"/><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Personalised metabolic protocol
+        </div>
+        <div class="feature-row">
+          <span class="feature-check">
+            <svg class="check-svg" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="currentColor" stroke-opacity="0.3"/><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Semaglutide or appropriate medication if clinically indicated
+        </div>
+        <div class="feature-row">
+          <span class="feature-check">
+            <svg class="check-svg" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="currentColor" stroke-opacity="0.3"/><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Weekly doctor check-ins throughout
+        </div>
+        <div class="feature-row">
+          <span class="feature-check">
+            <svg class="check-svg" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="currentColor" stroke-opacity="0.3"/><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Optional: IV therapy, training, recovery treatments
+        </div>
+        <div class="feature-row">
+          <span class="feature-check">
+            <svg class="check-svg" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="currentColor" stroke-opacity="0.3"/><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Ongoing medical monitoring & progress tracking
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="section-label" style="margin-bottom: 1rem;">Upcoming programs</p>
+      <ul class="upcoming-programs">
+        <li>
+          <span class="up-name">Longevity & Hormonal Optimisation</span>
+          <span class="up-time">Q3 2026</span>
+        </li>
+        <li>
+          <span class="up-name">Hair Regrowth Protocol</span>
+          <span class="up-time">Q3 2026</span>
+        </li>
+        <li>
+          <span class="up-name">Mental Health Stabilisation</span>
+          <span class="up-time">Q4 2026</span>
+        </li>
+        <li>
+          <span class="up-name">Small-group Medical Retreats</span>
+          <span class="up-time">Q4 2026</span>
+        </li>
+      </ul>
+      <p style="margin-top: 1.25rem; font-size: 0.82rem; font-weight: 300; color: var(--muted); line-height: 1.6;">
+        Waitlist members receive priority access and program availability updates before public launch.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TRUST / TEAM -->
+<section id="team">
+  <div class="section-label">The team</div>
+  <h2>Built on two years of<br><em>real clinical practice.</em></h2>
+  <p class="section-intro">Biohacking.Doctor is developed by the medical team behind BaliDoc — already serving international patients with licensed Indonesian doctors, regulated protocols, and a track record with complex international cases.</p>
+
+  <div class="trust-grid">
+    <div class="trust-card">
+      <div class="trust-number">2+</div>
+      <div class="trust-label">Years operating BaliDoc, serving international patients in Indonesia</div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-number">100%</div>
+      <div class="trust-label">Licensed, regulated medical practice — not a wellness retreat or coaching programme</div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-number">4</div>
+      <div class="trust-label">Active digital health brands across consultation, pharmacy, and tourist healthcare</div>
+    </div>
+  </div>
+
+  <div class="balidoc-note">
+    <div class="balidoc-icon">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#8a9e82" stroke-width="1"/><path d="M8 4v4l3 2" stroke="#8a9e82" stroke-width="1.2" stroke-linecap="round"/></svg>
+    </div>
+    <p class="balidoc-text">
+      <strong>The same doctors. The same infrastructure.</strong> Our clinical team has been handling international patients through BaliDoc since December 2023 — managing complex international health cases, prescriptions, and follow-up care across borders. Biohacking.Doctor brings that infrastructure into a structured longevity context.
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WAITLIST -->
+<section class="waitlist-section" id="waitlist">
+  <div class="waitlist-inner">
+    <div class="section-label">Pre-launch waitlist</div>
+    <h2>Secure your place<br>before we open.</h2>
+    <p class="section-intro">We're accepting a limited number of patients for the inaugural cohort. Waitlist members get first access, priority scheduling, and early-bird program terms.</p>
+
+    <form class="waitlist-form" id="waitlist-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First name</label>
+          <input class="form-input" id="field-name" type="text" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" id="field-email" type="email" placeholder="your@email.com" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Country</label>
+          <input class="form-input" id="field-country" type="text" placeholder="Where are you based?">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Primary goal</label>
+          <div class="form-select-wrap">
+            <select class="form-select form-input" id="field-goal">
+              <option value="">Select a program</option>
+              <option>Medical Weight Loss Reset</option>
+              <option>Longevity &amp; Hormonal Optimisation</option>
+              <option>Hair Regrowth Protocol</option>
+              <option>Mental Health Stabilisation</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tell us briefly about your situation <span style="color:var(--muted)">(optional)</span></label>
+        <textarea class="form-input" id="field-message" rows="3" placeholder="E.g. I've struggled with weight for 5 years, tried everything, looking for a medical solution..." style="resize:vertical; min-height:80px; font-family:'DM Sans',sans-serif;"></textarea>
+      </div>
+      <div id="form-error" style="display:none; font-family:'DM Mono',monospace; font-size:0.7rem; color:#e07070; padding:0.5rem 0;">
+        Something went wrong. Please try again or email us directly.
+      </div>
+      <button type="submit" class="form-submit" id="submit-btn">Request Waitlist Access →</button>
+      <p class="form-note">No spam. We'll only contact you about program availability and your application.</p>
+    </form>
+  </div>
+
+  <div class="screening-aside" id="screening">
+    <div class="screening-text">
+      <h3>Free Medical Screening Call</h3>
+      <p>Not sure if you're a suitable candidate? Speak directly with our clinical team — no commitment, no sales pressure.</p>
+    </div>
+    <a href="https://calendly.com/your-link" class="btn-primary" target="_blank">Book a Free Call →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">biohacking.<span>doctor</span></div>
+  <div class="footer-links">
+    <a href="https://balidoc.com" target="_blank">BaliDoc</a>
+    <a href="#about">About</a>
+    <a href="#waitlist">Waitlist</a>
+    <a href="#screening">Screening</a>
+  </div>
+  <div class="footer-note">© 2026 Biohacking.Doctor<br>Medical services by licensed Indonesian practitioners</div>
+</footer>
+
+<script>
+  // ─────────────────────────────────────────────────────
+  // STEP 1: Paste your Google Apps Script Web App URL here
+  // (You'll get this URL after following the setup guide)
+  // ─────────────────────────────────────────────────────
+  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbygvAFduyQufkmyrtrHi6gsp82A8eNT2f6CNJwnwHcVV6yx8nuemKWVyiCgv0V52pfZZw/exec';
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    const errorEl = document.getElementById('form-error');
+
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    errorEl.style.display = 'none';
+
+    const data = {
+      name:    document.getElementById('field-name').value.trim(),
+      email:   document.getElementById('field-email').value.trim(),
+      country: document.getElementById('field-country').value.trim(),
+      goal:    document.getElementById('field-goal').value,
+      message: document.getElementById('field-message').value.trim(),
+      date:    new Date().toISOString()
+    };
+
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      // no-cors means we can't read the response — but if no error is thrown, it worked
+      btn.textContent = "You're on the list ✓";
+      btn.style.background = 'var(--sage-dark)';
+      btn.style.color = 'var(--sage-light)';
+      document.getElementById('waitlist-form').reset();
+    } catch (err) {
+      btn.textContent = 'Request Waitlist Access →';
+      btn.disabled = false;
+      errorEl.style.display = 'block';
+    }
+  }
+</script>
+
+</body>
+</html>
